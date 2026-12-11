@@ -9,39 +9,53 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Нүүр">
-      <span class="brand-mark">OD</span><span>ODON</span>
+    <a class="brand" href="#" aria-label="ODON">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="ODON одны тэмдэг" data-i18n-aria="logoLabel">
+        <circle class="brand-orbit" cx="24" cy="24" r="19"></circle>
+        <path class="brand-constellation" d="M13 29 22 15l7 10 7-8M22 15l1 18 13-8"></path>
+        <circle class="brand-star" cx="13" cy="29" r="2"></circle>
+        <circle class="brand-star" cx="22" cy="15" r="2"></circle>
+        <circle class="brand-star" cx="29" cy="25" r="2"></circle>
+        <circle class="brand-star" cx="36" cy="17" r="2"></circle>
+        <circle class="brand-star" cx="23" cy="33" r="2"></circle>
+        <circle class="brand-star" cx="36" cy="25" r="2"></circle>
+      </svg>
+      <span class="brand-name">ODON<span class="brand-caption" data-i18n="brandCaption">ОДНЫ ЗУРАЙ</span></span>
     </a>
-    <nav aria-label="Үндсэн цэс">
-      <a href="#chart">Зурхай</a>
-      <a href="#insights">Тайлбар</a>
-      <a href="#compatibility">Зохицол</a>
-      <button id="themeToggle" class="icon-button" type="button" aria-label="Гэрэлгийн горим солих">☾</button>
+    <nav aria-label="Үндсэн цэс" data-i18n-aria="navLabel">
+      <a href="#chart" data-i18n="navChart">Зурхай</a>
+      <a href="#insights" data-i18n="navInsights">Тайлбар</a>
+      <a href="#compatibility" data-i18n="navMatch">Зохицол</a>
+      <div class="language-switch" role="group" aria-label="Хэл сонгох" data-i18n-aria="languageLabel">
+        <button type="button" data-language="mn" aria-pressed="true">MN</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Гэрэлгийн горим солих" data-i18n-aria="themeLabel">☾</button>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="chart">
       <div class="hero-copy">
-        <p class="eyebrow">ТӨРСӨН ӨДРИЙН БҮЛЭГЛЭЛ</p>
-        <h1>Таны ордон, <em>таны дотоод орчлон.</em></h1>
-        <p class="intro">Нарны ордыг тодорхойлж, шинж чанар, зан төлөв, оронд орон дахь зохицлыг илрүүлнэ.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">ТӨРСӨН ӨДРИЙН БҮЛЭГЛЭЛ</span></p>
+        <h1><span data-i18n="heroTitle">Таны ордон,</span> <em data-i18n="heroEmphasis">таны дотоод орчлон.</em></h1>
+        <p class="intro" data-i18n="heroIntro">Нарны ордыг тодорхойлж, шинж чанар, зан төлөв, оронд орон дахь зохицлыг илрүүлнэ.</p>
 
         <form id="birthForm" class="birth-form">
           <label>
-            <span>Таны нэр</span>
-            <input id="name1" name="name1" type="text" placeholder="Таны нэр" value="Энхжин">
+            <span data-i18n="yourName">Таны нэр</span>
+            <input id="name1" name="name1" type="text" placeholder="Таны нэр" data-i18n-placeholder="yourName" value="Энхжин">
           </label>
           <label>
-            <span>Төрсөн огноо</span>
+            <span data-i18n="birthDate">Төрсөн огноо</span>
             <input id="date1" name="date1" type="date" value="2011-10-21">
           </label>
-          <button class="primary-button" type="submit">Зурхай гаргах <b>↗</b></button>
+          <button class="primary-button" type="submit"><span data-i18n="generateChart">Зурхай гаргах</span><b>↗</b></button>
         </form>
       </div>
 
-      <div class="chart-wrap" aria-label="Ордын координатын дүрслэл">
-        <div class="chart-top"><span>UI</span><span>12</span><span>03</span><span>06</span><span>09</span></div>
+      <div class="chart-wrap" aria-label="Ордын координатын дүрслэл" data-i18n-aria="chartLabel">
+        <div class="chart-top"><span data-i18n="chartStamp">ODON · ОДНЫ ЗУРАЙ</span><span>12</span><span>03</span><span>06</span><span>09</span></div>
         <div class="chart">
           <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
           <div class="axis horizontal"></div><div class="axis vertical"></div>
@@ -56,46 +70,46 @@
 
     <section class="insights" id="insights">
       <div class="section-heading">
-        <p class="eyebrow">ТАНЫ ОРДОНЫ ТАЙЛБАР</p>
-        <h2>Таны дотоод хэв маяг</h2>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="insightsEyebrow">ТАНЫ ОРДОНЫ ТАЙЛБАР</span></p>
+        <h2 data-i18n="insightsTitle">Таны дотоод хэв маяг</h2>
       </div>
       <div class="insight-grid">
         <article>
-          <span class="card-number">01</span><p class="card-label">Үндсэн орд</p>
+          <span class="card-number">01</span><p class="card-label" data-i18n="cardSign">Үндсэн орд</p>
           <div class="sign-row"><b id="mainSymbol">♎</b><div><h3 id="mainName">Жинлүүр</h3><p id="mainDates">09.23 — 10.22</p></div></div>
           <p id="mainSummary" class="card-copy"></p>
         </article>
         <article>
-          <span class="card-number">02</span><p class="card-label">Шинж чанар</p>
+          <span class="card-number">02</span><p class="card-label" data-i18n="cardTraits">Шинж чанар</p>
           <ul id="traitList" class="trait-list"></ul>
         </article>
         <article>
-          <span class="card-number">03</span><p class="card-label">Зан төлөвийн чиглэл</p>
+          <span class="card-number">03</span><p class="card-label" data-i18n="cardBehavior">Зан төлөвийн чиглэл</p>
           <div id="behaviorList" class="behavior-list"></div>
         </article>
         <article>
-          <span class="card-number">04</span><p class="card-label">Орчны холилцоо</p>
-          <div class="stat"><span>Элементийн эрч</span><strong id="elementName"></strong></div>
+          <span class="card-number">04</span><p class="card-label" data-i18n="cardElements">Орчны холилцоо</p>
+          <div class="stat"><span data-i18n="elementEnergy">Элементийн эрч</span><strong id="elementName"></strong></div>
           <div class="meter"><i id="elementMeter"></i></div>
-          <div class="stat"><span>Хөдөлгөөний төлөв</span><strong id="qualityName"></strong></div>
+          <div class="stat"><span data-i18n="quality">Хөдөлгөөний төлөв</span><strong id="qualityName"></strong></div>
         </article>
       </div>
     </section>
 
     <section class="compatibility" id="compatibility">
       <div class="section-heading">
-        <p class="eyebrow">ОРДУУДЫН ХООРОНДЫН ЗОХИЦОЛ</p>
-        <h2>Харилцагчийн координатыг тайлбарлана</h2>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="matchEyebrow">ОРДУУДЫН ХООРОНДЫН ЗОХИЦОЛ</span></p>
+        <h2 data-i18n="matchHeading">Харилцагчийн координатыг тайлбарлана</h2>
       </div>
       <form id="partnerForm" class="partner-form">
-        <label><span>Харилцагчийн нэр</span><input id="name2" type="text" value="Оюун"></label>
-        <label><span>Төрсөн огноо</span><input id="date2" type="date" value="1994-05-15"></label>
-        <button class="secondary-button" type="submit">Зохицол тооцох →</button>
+        <label><span data-i18n="partnerName">Харилцагчийн нэр</span><input id="name2" type="text" value="Оюун"></label>
+        <label><span data-i18n="birthDate">Төрсөн огноо</span><input id="date2" type="date" value="1994-05-15"></label>
+        <button class="secondary-button" type="submit"><span data-i18n="calculateMatch">Зохицол тооцох</span> <span aria-hidden="true">→</span></button>
       </form>
 
       <div class="match-panel">
         <div class="match-score">
-          <svg viewBox="0 0 120 120" role="img" aria-label="Зохицлын хувь">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Зохицлын хувь" data-i18n-aria="scoreLabel">
             <circle cx="60" cy="60" r="52"></circle>
             <circle id="scoreRing" cx="60" cy="60" r="52"></circle>
           </svg>
@@ -109,13 +123,13 @@
       </div>
 
       <div class="house-grid-wrap">
-        <div class="grid-heading"><h3>Бүх ордтой харьцах хувь</h3><span id="baseSignLabel"></span></div>
+        <div class="grid-heading"><h3 data-i18n="allSignsTitle">Бүх ордтой харьцах хувь</h3><span id="baseSignLabel"></span></div>
         <div id="houseGrid" class="house-grid"></div>
       </div>
     </section>
   </main>
 
-  <footer><p>ODON / Хувийн орчны координат</p><p>Энэхүү тайлан нь сонирхлын зорилготой; шинжлэх ухааны оношлогоо биш.</p></footer>
+  <footer><p><strong>ODON</strong><span data-i18n="footerTagline">Хувийн орчны координат</span></p><p data-i18n="disclaimer">Энэхүү тайлан нь сонирхлын зорилготой; шинжлэх ухааны оношлогоо биш.</p></footer>
   <script src="script.js"></script>
 </body>
 </html>

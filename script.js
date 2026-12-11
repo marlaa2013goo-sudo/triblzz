@@ -15,6 +15,101 @@ const signs = [
 
 const elementBase = {"Гал":74, "Дэлхий":70, "Агаар":76, "Ус":72};
 const $ = id => document.getElementById(id);
+let language = localStorage.getItem('odon-language') || 'mn';
+
+const translations = {
+  mn: {
+    title: 'ODON — Ордуудын координат',
+    description: 'Ордуудын зохицол, зан төлөвийн хэв маяг',
+    brandCaption: 'ОДНЫ ЗУРАЙ', logoLabel: 'ODON одны тэмдэг', chartStamp: 'ODON · ОДНЫ ЗУРАЙ',
+    navLabel: 'Үндсэн цэс', navChart: 'Зурхай', navInsights: 'Тайлбар',
+    navMatch: 'Зохицол', languageLabel: 'Хэл сонгох', themeLabel: 'Гэрэлгийн горим солих',
+    heroEyebrow: 'ТӨРСӨН ӨДРИЙН БҮЛЭГЛЭЛ', heroTitle: 'Таны ордон,',
+    heroEmphasis: 'таны дотоод орчлон.', heroIntro: 'Нарны ордыг тодорхойлж, шинж чанар, зан төлөв, оронд орон дахь зохицлыг илрүүлнэ.',
+    yourName: 'Таны нэр', birthDate: 'Төрсөн огноо', generateChart: 'Зурхай гаргах',
+    chartLabel: 'Ордын координатын дүрслэл', insightsEyebrow: 'ТАНЫ ОРДНЫ ТАЙЛБАР',
+    insightsTitle: 'Таны дотоод хэв маяг', cardSign: 'Үндсэн орд', cardTraits: 'Шинж чанар',
+    cardBehavior: 'Зан төлөвийн чиглэл', cardElements: 'Орчны холилцоо',
+    elementEnergy: 'Элементийн эрч', quality: 'Хөдөлгөөний төлөв',
+    matchEyebrow: 'ОРДУУДЫН ХООРОНДЫН ЗОХИЦОЛ',
+    matchHeading: 'Харилцааны оддын зургийг тайлбарлая', partnerName: 'Харилцагчийн нэр',
+    calculateMatch: 'Зохицол тооцох', scoreLabel: 'Зохицлын хувь',
+    allSignsTitle: 'Бүх ордтой харьцах хувь', footerTagline: 'Хувийн орчны координат',
+    disclaimer: 'Энэхүү тайлан нь сонирхлын зорилготой; шинжлэх ухааны оношлогоо биш.',
+    excellent: 'Маш сайн зохицол', strong: 'Бат зохицол', balanced: 'Анхааралтай тэнцэл',
+    matchTitles: ['Эрч хүчээ нэгтгэх харилцаа', 'Идэвх, урам хоорондын тэнцэл', 'Урт хугацааны итгэл, хамтын ажиллагаа', 'Харилцан ойлголтыг бэхжүүлэх харилцаа'],
+    sameElement: (element) => `Хоёулаа ${element} элементийн эрчийг агуулдаг тул бие биеийнхээ хандлагыг ойлгоход дөхөм.`,
+    differentElements: (first, second) => `${first} ба ${second} элементүүд өөр өөрийн хүчээрээ бие биеэ нөхөж, шинэ өнцөг нээдэг.`,
+    matchDescription: (first, firstTrait, second, secondTrait) => `${first} ордын ${firstTrait} чанар ${second} ордын ${secondTrait} чанартай сайхан зохицно. Итгэлцлийг бэхжүүлэхийн тулд зорилго, харилцах хэмнэлээ эртнээс ярилцаарай.`,
+    fallbackYou: 'Таны', fallbackPartner: 'Харилцагч', chartFallback: 'ОДОН'
+  },
+  en: {
+    title: 'ODON — Your Zodiac, Mapped',
+    description: 'Explore zodiac signs, personality patterns, and compatibility.',
+    brandCaption: 'YOUR CELESTIAL MAP', logoLabel: 'ODON star emblem', chartStamp: 'ODON · SKY MAP',
+    navLabel: 'Main navigation', navChart: 'Your chart', navInsights: 'Insights',
+    navMatch: 'Compatibility', languageLabel: 'Choose language', themeLabel: 'Toggle color theme',
+    heroEyebrow: 'A PORTRAIT WRITTEN IN THE STARS', heroTitle: 'Your sign,',
+    heroEmphasis: 'your inner universe.', heroIntro: 'Discover your sun sign, explore your personality, and see how your stars align with others.',
+    yourName: 'Your name', birthDate: 'Date of birth', generateChart: 'Reveal my chart',
+    chartLabel: 'Zodiac chart illustration', insightsEyebrow: 'YOUR SIGN, DECODED',
+    insightsTitle: 'A map of your inner world', cardSign: 'Your sun sign', cardTraits: 'Personality',
+    cardBehavior: 'How you move through life', cardElements: 'Your cosmic elements',
+    elementEnergy: 'Element', quality: 'Modality',
+    matchEyebrow: 'WHEN TWO WORLDS MEET',
+    matchHeading: 'Explore your celestial connection', partnerName: 'Their name',
+    calculateMatch: 'Explore compatibility', scoreLabel: 'Compatibility score',
+    allSignsTitle: 'Your connection with every sign', footerTagline: 'A personal map of the stars',
+    disclaimer: 'For entertainment and self-reflection; not a scientific assessment.',
+    excellent: 'A luminous connection', strong: 'Strong potential', balanced: 'Room to find your rhythm',
+    matchTitles: ['A meeting of kindred energy', 'A spark that keeps you moving', 'Trust built to last', 'A bond that grows through understanding'],
+    sameElement: (element) => `You share the ${element} element, making it easier to understand each other's natural rhythm.`,
+    differentElements: (first, second) => `${first} and ${second} bring different strengths, creating space for balance and fresh perspectives.`,
+    matchDescription: (first, firstTrait, second, secondTrait) => `${first}'s ${firstTrait.toLowerCase()} nature can complement ${second}'s ${secondTrait.toLowerCase()} outlook. Talk openly about what matters and find a pace that feels right for both of you.`,
+    fallbackYou: 'You', fallbackPartner: 'Your person', chartFallback: 'ODON'
+  }
+};
+
+const englishSigns = [
+  {name:'Aries', element:'Fire', quality:'Cardinal', traits:['Energetic','Open-minded','Optimistic'], behavior:['Moves quickly toward a goal','Eagerly tests new ideas','Likes making their own decisions'], summary:'Aries brings fresh ideas, decisive action, and a natural spark of leadership. Their optimism inspires momentum, and they tend to welcome a good challenge.'},
+  {name:'Taurus', element:'Earth', quality:'Fixed', traits:['Steadfast','Practical','Dependable'], behavior:['Takes a patient, considered approach','Values a secure environment','Builds things to last'], summary:'Taurus values practical thinking, lasting work, and a sense of security. Steady effort helps turn the results they hope for into something real.'},
+  {name:'Gemini', element:'Air', quality:'Mutable', traits:['Curious','Adaptable','Communicative'], behavior:['Connects with others through conversation','Quickly takes in new information','Enjoys juggling different interests'], summary:'Gemini thrives on ideas, information, and lively conversation. They see multiple points of view and adapt quickly as things change.'},
+  {name:'Cancer', element:'Water', quality:'Cardinal', traits:['Sensitive','Caring','Protective'], behavior:['Feels close to home and family','Pays attention to emotional undercurrents','Stays loyal to those they trust'], summary:'Cancer values family, closeness, and emotional security. With people they trust, they express their feelings openly and offer care and protection.'},
+  {name:'Leo', element:'Fire', quality:'Fixed', traits:['Warm-hearted','Confident','Creative'], behavior:['Leads and encourages others','Moves forward with conviction','Brings people into creative projects'], summary:'Leo represents creativity, self-expression, and generous leadership. They know what matters to them and have a gift for inspiring others.'},
+  {name:'Virgo', element:'Earth', quality:'Mutable', traits:['Observant','Methodical','Thoughtful'], behavior:['Notices the little details','Looks for practical ways to improve things','Brings order to their work'], summary:'Virgo understands the value of care, efficiency, and precision. They approach goals methodically and tend to make practical, considered choices.'},
+  {name:'Libra', element:'Air', quality:'Cardinal', traits:['Balanced','Diplomatic','Sociable'], behavior:['Listens to other points of view','Looks for calm, fair agreements','Appreciates art and beauty'], summary:'Libra values connection, balance, and harmony. They consider different sides before deciding and are often skilled at bringing people together.'},
+  {name:'Scorpio', element:'Water', quality:'Fixed', traits:['Perceptive','Patient','Transformative'], behavior:['Looks beneath the surface','Is deeply loyal once trust is earned','Seeks opportunities for meaningful change'], summary:'Scorpio is associated with depth, transformation, and trust. They look beyond appearances, seek the truth, and can meet difficult moments with resilience.'},
+  {name:'Sagittarius', element:'Fire', quality:'Mutable', traits:['Open-minded','Adventurous','Independent'], behavior:['Sets their sights on big goals','Looks for new places and people','Encourages others to stay curious'], summary:'Sagittarius brings curiosity, exploration, and a love of learning. New experiences give them room to grow and see the world from a wider angle.'},
+  {name:'Capricorn', element:'Earth', quality:'Cardinal', traits:['Ambitious','Responsible','Persistent'], behavior:['Makes plans for the long term','Works in a thoughtful, organized way','Reaches goals through patience'], summary:'Capricorn builds toward the future with commitment and responsibility. They focus on long-term goals and take steady, considered steps to reach them.'},
+  {name:'Aquarius', element:'Air', quality:'Fixed', traits:['Inventive','Open-minded','Community-minded'], behavior:['Imagines what the future could be','Shares responsibility with a group','Makes room for different perspectives'], summary:'Aquarius is drawn to fresh ideas, community, and possibilities for the future. Their individuality can help a group imagine meaningful change.'},
+  {name:'Pisces', element:'Water', quality:'Mutable', traits:['Imaginative','Intuitive','Compassionate'], behavior:['Finds inspiration in creative ideas','Meets others with empathy','Adapts gently to changing circumstances'], summary:'Pisces brings imagination, intuition, and compassion. Rest and healthy boundaries matter, while creative spaces can help them flourish.'}
+];
+
+function getSign(index) {
+  return language === 'en' ? {...signs[index], ...englishSigns[index]} : signs[index];
+}
+
+function setLanguage(nextLanguage) {
+  language = nextLanguage;
+  localStorage.setItem('odon-language', language);
+  const copy = translations[language];
+  document.documentElement.lang = language;
+  document.title = copy.title;
+  document.querySelector('meta[name="description"]').content = copy.description;
+  document.querySelectorAll('[data-i18n]').forEach(node => {
+    node.textContent = copy[node.dataset.i18n];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(node => {
+    node.setAttribute('aria-label', copy[node.dataset.i18nAria]);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(node => {
+    node.placeholder = copy[node.dataset.i18nPlaceholder];
+  });
+  document.querySelectorAll('[data-language]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  });
+  renderPerson();
+}
 
 function zodiac(dateString) {
   if (!dateString) return 0;
@@ -48,8 +143,8 @@ function score(a, b) {
 
 function renderPerson() {
   const index = zodiac($('date1').value);
-  const sign = signs[index];
-  $('chartName').textContent = ($('name1').value || 'ОДОН').toUpperCase();
+  const sign = getSign(index);
+  $('chartName').textContent = ($('name1').value || translations[language].chartFallback).toUpperCase();
   $('chartSign').textContent = `${sign.symbol} ${sign.name.toUpperCase()} · ${$('date1').value.slice(0,4)}`;
   $('mainSymbol').textContent = sign.symbol;
   $('mainName').textContent = sign.name;
@@ -57,7 +152,7 @@ function renderPerson() {
   $('mainSummary').textContent = sign.summary;
   $('elementName').textContent = sign.element;
   $('qualityName').textContent = sign.quality;
-  $('elementMeter').style.width = elementBase[sign.element] + '%';
+  $('elementMeter').style.width = elementBase[signs[index].element] + '%';
   $('traitList').innerHTML = sign.traits.map(t => `<li>—${t}</li>`).join('');
   $('behaviorList').innerHTML = sign.behavior.map((t,i) => `<div><b>0${i+1}</b><p>${t}</p></div>`).join('');
   const labels = $('houseLabels');
@@ -68,26 +163,27 @@ function renderPerson() {
 function renderCompatibility() {
   const a = zodiac($('date1').value);
   const b = zodiac($('date2').value);
-  const sa = signs[a], sb = signs[b];
+  const sa = getSign(a), sb = getSign(b);
+  const copy = translations[language];
   const value = score(a,b);
   $('scoreValue').textContent = value + '%';
   $('scoreRing').style.strokeDashoffset = 327 - (327 * value / 100);
-  $('scoreLabel').textContent = value >= 85 ? 'Маш сайн зохицол' : value >= 75 ? 'Бат зохицол' : 'Анхааралтай тэнцэл';
-  const name1 = ($('name1').value || 'Таны').trim();
-  const name2 = ($('name2').value || 'Харилцагч').trim();
+  $('scoreLabel').textContent = value >= 85 ? copy.excellent : value >= 75 ? copy.strong : copy.balanced;
+  const name1 = ($('name1').value || copy.fallbackYou).trim();
+  const name2 = ($('name2').value || copy.fallbackPartner).trim();
   $('matchPair').textContent = `${name1} · ${sa.symbol} ${sa.name}  ×  ${name2} · ${sb.symbol} ${sb.name}`;
-  const titles = ['Эрч хүчээ нэгтгэх харилцаа','Идэвх, урам хоорондын тэнцэл','Урт хугацааны итгэл, хамтын ажиллагаа','Харилцан ойлголтыг нураах харилцаа'];
-  $('matchTitle').textContent = titles[value >= 85 ? 0 : value >= 78 ? 1 : value >= 72 ? 2 : 3];
+  $('matchTitle').textContent = copy.matchTitles[value >= 85 ? 0 : value >= 78 ? 1 : value >= 72 ? 2 : 3];
   const elementText = sa.element === sb.element
-    ? `Хоёулаа ${sa.element} элементийн эрчийг агуулдаг тул хандлагаа ойлгох нь хялбар.`
-    : `${sa.element} ба ${sb.element} элементүүд өөрсдийн хүчээ нөхөж, харилцан шинэ өнцгөөр ажиллана.`;
-  $('matchText').textContent = `${elementText} ${sa.name} ордын ${sa.traits[0].toLowerCase()} зан ${sb.name} ордын ${sb.traits[1].toLowerCase()} зангаараа өөр хоорондоо нөхөрлөл үүсгэж чадна. Итгэлцэл тогтоохын тулд зорилго, харилцах хэмнэлийг аль эрт тодорхойл.`;
+    ? copy.sameElement(sa.element)
+    : copy.differentElements(sa.element, sb.element);
+  const description = copy.matchDescription(sa.name, sa.traits[0], sb.name, sb.traits[1]);
+  $('matchText').textContent = `${elementText} ${description}`;
   $('baseSignLabel').textContent = `${sa.symbol} ${sa.name}`;
   $('houseGrid').innerHTML = signs.map((sign,i) => {
     const s = score(a,i);
-    return `<button class="house-card ${i === b ? 'active' : ''}" type="button" data-sign="${i}"><span>${sign.symbol}</span><b>${sign.name}</b><strong>${s}%</strong><small>${sign.element} · ${sign.quality}</small></button>`;
+    const localized = getSign(i);
+    return `<button class="house-card ${i === b ? 'active' : ''}" type="button" data-sign="${i}" aria-pressed="${i === b}"><span>${sign.symbol}</span><b>${localized.name}</b><strong>${s}%</strong><small>${localized.element} · ${localized.quality}</small></button>`;
   }).join('');
-  document.queryAll = undefined;
   document.querySelectorAll('.house-card').forEach(card => card.addEventListener('click', () => {
     const i = Number(card.dataset.sign);
     $('date2').value = ['2011-03-25','2011-04-25','2011-06-01','2011-06-30','2011-08-01','2011-09-01','2011-10-01','2011-11-01','2011-12-01','2011-12-30','2011-01-25','2011-03-01'][i];
@@ -98,4 +194,7 @@ function renderCompatibility() {
 $('birthForm').addEventListener('submit', e => {e.preventDefault(); renderPerson(); document.querySelector('#insights').scrollIntoView({behavior:'smooth'});});
 $('partnerForm').addEventListener('submit', e => {e.preventDefault(); renderCompatibility(); document.querySelector('.match-panel').scrollIntoView({behavior:'smooth', block:'center'});});
 $('themeToggle').addEventListener('click', () => document.body.classList.toggle('dark'));
-renderPerson();
+document.querySelectorAll('[data-language]').forEach(button => {
+  button.addEventListener('click', () => setLanguage(button.dataset.language));
+});
+setLanguage(language);
