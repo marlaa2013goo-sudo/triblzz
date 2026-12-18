@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
-  --bg: #f6f3eb;
+  --bg: #ffffff;
   --ink: #26352e;
-  --muted: #69766c;
-  --line: #ddd9ce;
-  --card: #eeeae0;
+  --muted: #5f6d63;
+  --line: #dce3e6;
+  --card: #ffffff;
   --accent: #3f829b;
   --gold: #b78a54;
-  --white: #fffdf7;
+  --white: #ffffff;
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --sans: Inter, "Avenir Next", Avenir, ui-sans-serif, system-ui, sans-serif;
 }
@@ -24,14 +24,29 @@ body {
 }
 body.dark {
   color-scheme: dark;
-  --bg: #091426;
-  --ink: #f7f9fc;
-  --muted: #abb7c9;
-  --line: #263650;
-  --card: #101f36;
-  --accent: #86add3;
-  --gold: #bdcce0;
-  --white: #0d1a2d;
+  --bg: #080d1f;
+  --ink: #f1f3ff;
+  --muted: #b7c1df;
+  --line: #293451;
+  --card: #10172d;
+  --accent: #91c9ff;
+  --gold: #c5b8ff;
+  --white: #0d1428;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 18% 18%, color-mix(in srgb, #514b9c 24%, transparent), transparent 38%),
+    radial-gradient(ellipse at 82% 42%, color-mix(in srgb, #23688b 18%, transparent), transparent 42%),
+    radial-gradient(ellipse at 48% 88%, color-mix(in srgb, #62478a 17%, transparent), transparent 38%),
+    radial-gradient(circle at 7% 13%, #d8e7ff 0 1px, transparent 1.7px),
+    radial-gradient(circle at 18% 47%, #b8caff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 29% 8%, #ffffff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 39% 31%, #b8caff 0 1px, transparent 1.7px),
+    radial-gradient(circle at 53% 15%, #ffffff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 66% 56%, #d8e7ff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 76% 21%, #ffffff 0 1px, transparent 1.7px),
+    radial-gradient(circle at 88% 73%, #b8caff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 95% 35%, #ffffff 0 1px, transparent 1.6px);
+  background-attachment: fixed;
 }
 button, input { font: inherit; }
 button { color: inherit; }
@@ -68,14 +83,14 @@ a { color: inherit; }
 .brand-caption {
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
 }
 nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); }
 nav > a {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   text-decoration: none;
   transition: color .2s;
 }
@@ -95,7 +110,7 @@ nav > a:hover { color: var(--accent); }
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: .08em;
 }
@@ -129,7 +144,7 @@ nav > a:hover { color: var(--accent); }
   align-items: center;
   gap: 10px;
   color: var(--accent);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: .18em;
   line-height: 1.6;
@@ -156,7 +171,7 @@ h1 em { color: var(--accent); font-weight: 400; }
   max-width: 490px;
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.9;
 }
 .birth-form {
@@ -172,7 +187,7 @@ h1 em { color: var(--accent); font-weight: 400; }
   flex-direction: column;
   gap: 9px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -221,7 +236,7 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: .12em;
 }
 .chart {
@@ -262,7 +277,7 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
   transform: rotate(var(--angle)) translateY(-150px) rotate(calc(360deg - var(--angle)));
 }
 .house-labels img { width: 30px; height: 30px; object-fit: cover; border-radius: 50%; background: #fff; }
-.house-labels small { color: var(--muted); font-size: 7px; }
+.house-labels small { color: var(--muted); font-size: 11px; }
 .chart-center {
   position: absolute;
   z-index: 3;
@@ -277,9 +292,9 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
   text-align: center;
   box-shadow: 0 0 0 7px color-mix(in srgb, var(--bg) 85%, transparent);
 }
-.chart-center span { max-width: 100%; overflow: hidden; font-size: 7px; letter-spacing: .1em; text-overflow: ellipsis; }
+.chart-center span { max-width: 100%; overflow: hidden; font-size: 10px; letter-spacing: .1em; text-overflow: ellipsis; }
 .chart-sign-art { width: 30px; height: 30px; margin-top: 3px; object-fit: cover; border-radius: 50%; background: #fff; }
-.chart-center strong { margin-top: 2px; color: var(--accent); font-family: var(--serif); font-size: clamp(7px, .8vw, 10px); }
+.chart-center strong { margin-top: 2px; color: var(--accent); font-family: var(--serif); font-size: clamp(10px, 1vw, 13px); }
 
 .insights, .compatibility { padding: 82px 7vw; border-bottom: 1px solid var(--line); }
 .section-heading { margin-bottom: 38px; }
@@ -306,20 +321,20 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--white) 35%, transparent);
 }
-.card-number { float: right; color: var(--gold); font-family: var(--serif); font-size: 13px; }
-.card-label { margin: 0 0 35px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.card-number { float: right; color: var(--gold); font-family: var(--serif); font-size: 17px; }
+.card-label { margin: 0 0 35px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .sign-row { display: flex; align-items: center; gap: 15px; }
 .sign-illustration { width: 58px; height: 58px; flex: 0 0 58px; object-fit: cover; border-radius: 50%; background: #fff; }
 .sign-row h3 { margin: 0 0 5px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
 .sign-row p, .card-copy { color: var(--muted); }
-.sign-row p { margin: 0; font-size: 10px; }
-.card-copy { font-size: 13px; line-height: 1.8; }
+.sign-row p { margin: 0; font-size: 13px; }
+.card-copy { font-size: 14px; line-height: 1.8; }
 .trait-list { margin: 0; padding: 0; list-style: none; }
 .trait-list li { padding: 12px 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 16px; }
 .behavior-list div { display: grid; grid-template-columns: 32px 1fr; gap: 7px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.behavior-list b { color: var(--accent); font-size: 9px; }
-.behavior-list p { margin: 0; font-size: 12px; line-height: 1.55; }
-.stat { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+.behavior-list b { color: var(--accent); font-size: 11px; }
+.behavior-list p { margin: 0; font-size: 13px; line-height: 1.55; }
+.stat { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 .stat span { color: var(--muted); }
 .stat strong { text-align: right; }
 .meter { height: 3px; margin: 16px 0 20px; background: var(--line); }
@@ -348,19 +363,19 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
 .match-score circle:last-child { stroke: var(--accent); stroke-dasharray: 327; stroke-dashoffset: 327; stroke-linecap: round; transition: stroke-dashoffset .6s; }
 .match-score > div { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .match-score strong { font-family: var(--serif); font-size: 29px; font-weight: 400; }
-.match-score span { max-width: 115px; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+.match-score span { max-width: 115px; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .match-copy { align-self: center; padding: 34px 42px; }
-.match-copy > p:first-child { color: var(--accent); font-size: 10px; letter-spacing: .08em; }
+.match-copy > p:first-child { color: var(--accent); font-size: 13px; letter-spacing: .08em; }
 .match-copy .match-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .match-person { display: inline-flex; align-items: center; gap: 8px; }
 .match-person img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; background: #fff; }
 .match-separator { color: var(--muted); }
 .match-copy h3 { margin: 12px 0; font-family: var(--serif); font-size: clamp(24px, 3vw, 35px); font-weight: 400; letter-spacing: -.025em; }
-.match-copy > p:last-child { max-width: 690px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.match-copy > p:last-child { max-width: 690px; color: var(--muted); font-size: 14px; line-height: 1.85; }
 .house-grid-wrap { margin-top: 48px; }
 .grid-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .grid-heading h3 { font-family: var(--serif); font-size: 25px; font-weight: 400; }
-.grid-heading span { color: var(--accent); font-size: 12px; }
+.grid-heading span { color: var(--accent); font-size: 15px; }
 .house-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
 .house-card {
   min-height: 145px;
@@ -379,9 +394,9 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
 .house-card:hover, .house-card.active { transform: translateY(-3px); border-color: var(--accent); }
 .house-card.active { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .house-card > img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; background: #fff; }
-.house-card b { margin-top: 9px; font-family: var(--serif); font-size: 13px; font-weight: 500; }
-.house-card strong { margin-top: auto; color: var(--accent); font-family: var(--serif); font-size: 20px; font-weight: 400; }
-.house-card small { margin-top: 3px; color: var(--muted); font-size: 8px; }
+.house-card b { margin-top: 9px; font-family: var(--serif); font-size: 14px; font-weight: 500; }
+.house-card strong { margin-top: auto; color: var(--accent); font-family: var(--serif); font-size: 22px; font-weight: 400; }
+.house-card small { margin-top: 3px; color: var(--muted); font-size: 11px; }
 footer {
   min-height: 100px;
   padding: 24px 7vw;
@@ -390,7 +405,7 @@ footer {
   justify-content: space-between;
   gap: 20px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 footer p { margin: 0; }
 footer p:first-child { display: flex; align-items: center; gap: 11px; }
@@ -428,7 +443,7 @@ footer p:last-child { max-width: 480px; text-align: right; }
 @media (max-width: 460px) {
   .brand-mark { width: 37px; height: 37px; }
   .brand-name { font-size: 16px; }
-  .brand-caption { font-size: 7px; }
+  .brand-caption { font-size: 9px; }
   .hero { padding-top: 42px; }
   .birth-form, .partner-form { grid-template-columns: 1fr; }
   .primary-button, .partner-form .secondary-button { grid-column: auto; }
