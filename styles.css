@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
-  --bg: #f5f2ea;
-  --ink: #1c2927;
-  --muted: #737d77;
-  --line: #dedbd1;
-  --card: #efede5;
-  --accent: #ad583d;
-  --gold: #c99c5a;
-  --white: #fbfaf6;
+  --bg: #f4f7fb;
+  --ink: #111a2b;
+  --muted: #667087;
+  --line: #d4dce8;
+  --card: #edf3f9;
+  --accent: #315f93;
+  --gold: #93b1ce;
+  --white: #ffffff;
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --sans: Inter, "Avenir Next", Avenir, ui-sans-serif, system-ui, sans-serif;
 }
@@ -24,14 +24,14 @@ body {
 }
 body.dark {
   color-scheme: dark;
-  --bg: #151d1b;
-  --ink: #f1eee4;
-  --muted: #a7afa7;
-  --line: #36413c;
-  --card: #1d2824;
-  --accent: #d58362;
-  --gold: #d4ae71;
-  --white: #1a2420;
+  --bg: #091426;
+  --ink: #f7f9fc;
+  --muted: #abb7c9;
+  --line: #263650;
+  --card: #101f36;
+  --accent: #86add3;
+  --gold: #bdcce0;
+  --white: #0d1a2d;
 }
 button, input { font: inherit; }
 button { color: inherit; }
@@ -55,18 +55,15 @@ a { color: inherit; }
   gap: 12px;
   text-decoration: none;
 }
-.brand-mark { width: 43px; height: 43px; overflow: visible; }
-.brand-orbit { fill: none; stroke: var(--line); stroke-width: .8; }
-.brand-constellation { fill: none; stroke: var(--accent); stroke-width: 1; }
-.brand-star { fill: var(--gold); }
+.brand-mark { width: 48px; height: 48px; object-fit: cover; }
 .brand-name {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-family: var(--serif);
+  font-family: "Bodoni 72", Didot, Georgia, serif;
   font-size: 19px;
-  font-weight: 600;
-  letter-spacing: .16em;
+  font-weight: 400;
+  letter-spacing: .08em;
 }
 .brand-caption {
   color: var(--muted);
@@ -122,6 +119,9 @@ nav > a:hover { color: var(--accent); }
   gap: 4vw;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
+  background:
+    radial-gradient(circle at 79% 24%, color-mix(in srgb, var(--accent) 7%, transparent) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 70%, color-mix(in srgb, var(--gold) 12%, transparent) 0 1px, transparent 2px);
 }
 .hero-copy { max-width: 680px; }
 .eyebrow {
@@ -261,7 +261,7 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
   justify-content: center;
   transform: rotate(var(--angle)) translateY(-150px) rotate(calc(360deg - var(--angle)));
 }
-.house-labels b { color: var(--accent); font-family: var(--serif); font-size: 20px; font-weight: 400; }
+.house-labels img { width: 30px; height: 30px; object-fit: cover; border-radius: 50%; background: #fff; }
 .house-labels small { color: var(--muted); font-size: 7px; }
 .chart-center {
   position: absolute;
@@ -278,7 +278,8 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
   box-shadow: 0 0 0 7px color-mix(in srgb, var(--bg) 85%, transparent);
 }
 .chart-center span { max-width: 100%; overflow: hidden; font-size: 7px; letter-spacing: .1em; text-overflow: ellipsis; }
-.chart-center strong { margin-top: 6px; color: var(--accent); font-family: var(--serif); font-size: clamp(8px, 1vw, 12px); }
+.chart-sign-art { width: 30px; height: 30px; margin-top: 3px; object-fit: cover; border-radius: 50%; background: #fff; }
+.chart-center strong { margin-top: 2px; color: var(--accent); font-family: var(--serif); font-size: clamp(7px, .8vw, 10px); }
 
 .insights, .compatibility { padding: 82px 7vw; border-bottom: 1px solid var(--line); }
 .section-heading { margin-bottom: 38px; }
@@ -308,7 +309,7 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
 .card-number { float: right; color: var(--gold); font-family: var(--serif); font-size: 13px; }
 .card-label { margin: 0 0 35px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .sign-row { display: flex; align-items: center; gap: 15px; }
-.sign-row > b { color: var(--accent); font-family: var(--serif); font-size: 48px; font-weight: 400; }
+.sign-illustration { width: 58px; height: 58px; flex: 0 0 58px; object-fit: cover; border-radius: 50%; background: #fff; }
 .sign-row h3 { margin: 0 0 5px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
 .sign-row p, .card-copy { color: var(--muted); }
 .sign-row p { margin: 0; font-size: 10px; }
@@ -350,6 +351,10 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
 .match-score span { max-width: 115px; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.4; }
 .match-copy { align-self: center; padding: 34px 42px; }
 .match-copy > p:first-child { color: var(--accent); font-size: 10px; letter-spacing: .08em; }
+.match-copy .match-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.match-person { display: inline-flex; align-items: center; gap: 8px; }
+.match-person img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; background: #fff; }
+.match-separator { color: var(--muted); }
 .match-copy h3 { margin: 12px 0; font-family: var(--serif); font-size: clamp(24px, 3vw, 35px); font-weight: 400; letter-spacing: -.025em; }
 .match-copy > p:last-child { max-width: 690px; color: var(--muted); font-size: 12px; line-height: 1.85; }
 .house-grid-wrap { margin-top: 48px; }
@@ -367,12 +372,13 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in sr
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 18%, transparent);
   text-align: left;
   transition: border-color .2s, transform .2s, background .2s;
 }
 .house-card:hover, .house-card.active { transform: translateY(-3px); border-color: var(--accent); }
 .house-card.active { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
-.house-card > span { color: var(--accent); font-size: 24px; }
+.house-card > img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; background: #fff; }
 .house-card b { margin-top: 9px; font-family: var(--serif); font-size: 13px; font-weight: 500; }
 .house-card strong { margin-top: auto; color: var(--accent); font-family: var(--serif); font-size: 20px; font-weight: 400; }
 .house-card small { margin-top: 3px; color: var(--muted); font-size: 8px; }

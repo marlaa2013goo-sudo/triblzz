@@ -1,16 +1,16 @@
 const signs = [
-  {name:'Хонь', symbol:'♈', dates:'03.21 — 04.19', element:'Гал', quality:'Кардинал', traits:['Идэвхтэй','Нээлттэй','Өөдрөг'], behavior:['Зорилгод шуурхай хөдлөнө','Шинэ санааг түргэн туршина','Шийдвэрээ өөрөө гаргахад дуртай'], summary:'Хонь шинэлэг санаа, шуурхай үйлдэл, удирдлагын эрчийг өгдөг. Түүний өөдрөг байдал бусдад хөдөлгөөний түлхэц өгч, нээлттэй сорилтыг хүлээн авдаг.'},
-  {name:'Үхэр', symbol:'♉', dates:'04.20 — 05.20', element:'Дэлхий', quality:'Тогтвор', traits:['Тууштай','Практик','Итгэлтэй'], behavior:['Аажмаар боловч төгс мөрддөг','Аюулгүй орчныг эрхэмлэнэ','Тогтвортойгоор бүтээнэ'], summary:'Үхэр практик сэтгэлгээ, урт хугацааны бүтээл, аюулгүй байдлыг эрхэмлэдэг. Тууштай үйлдэл нь хүлээгдэж буй үр дүнг бодит байдалд хүргэнэ.'},
-  {name:'Ихрүүд', symbol:'♊', dates:'05.21 — 06.20', element:'Агаар', quality:'Хувилбар', traits:['Сониуч','Уян','Харилцааны'], behavior:['Хэлээр холболт үүсгэнэ','Шинэ мэдээллийг хурдан нэгтгэнэ','Олон үйлдлийг зэрэг барьна'], summary:'Ихрүүд ойлголт, мэдээлэл, харилцааны эрчимтэй орчинг олдог. Олон өнцгийг харж, өөрийнхөөрөө хурдан тохируулна.'},
-  {name:'Мэлхий', symbol:'♋', dates:'06.21 — 07.22', element:'Ус', quality:'Кардинал', traits:['Эмзэг сэтгэлгээ','Сэтгэлээт','Хамгаалдаг'], behavior:['Гэр бүлд дотно хандана','Сэтгэл хөдлөлийн зүг оролддог','Итгэсэн хүмүүстээ үнэнч байдаг'], summary:'Хавч гэр бүл, дотно орчин, харилцааны аюулгүй байдлыг эрхэмлэдэг. Дотны харилцаанд мэдрэмжээ илэн далангүй илэрхийлж, хайрлаж, хамгаалдаг.'},
-  {name:'Арслан', symbol:'♌', dates:'07.23 — 08.22', element:'Гал', quality:'Тогтвор', traits:['Өргөн сэтгэлтэй','Чиглүүлэгч','Бүтээлч'], behavior:['Удирдаж, урам өгдөг','Бат итгэлээр урагшилна','Бусдыг бүтээлдээ хамтааруулна'], summary:'Арслан бүтээлч чадвар, үзэмж, удирдах үйлдлийг илэрхийлдэг. Өөрийн үнэнийг мэдэж, бусдыг урамшуулж, хамтын дотно байдал үүсгэдэг.'},
-  {name:'Охин', symbol:'♍', dates:'08.23 — 09.22', element:'Дэлхий', quality:'Хувилбар', traits:['Нарийвчлалтай','Системтэй','Шүүмжтэй'], behavior:['Дэлгэрэнгүйг анзаарна','Алдааг сайжруулах санаа өгдөг','Ажилдаа дэг журам баримтална'], summary:'Охин чанар, үр ашиг, нарийвчлалын ач холбогдлыг ойлгодог. Зорилгодоо системтэй ойртож, практик бөгөөд бодитой шийдвэр гаргадаг.'},
-  {name:'Жинлүүр', symbol:'♎', dates:'09.23 — 10.22', element:'Агаар', quality:'Кардинал', traits:['Тэнцвэртэй','Зохицдог','Харилцааны'], behavior:['Харилцагчийн үзлийг сонсдог','Тайван харилцан тохиролцоно','Урлаг, гоо зүйд дөхөмтэй'], summary:'Жинлүүр харилцаа, тэнцвэр, уялдаа холбоог эрхэмлэдэг. Тэрээр тодорхой дүгнэлтээс өмнө янз бүрийн талыг харж, зөв нөхөрлөл үүсгэдэг.'},
-  {name:'Хилэнц', symbol:'♏', dates:'10.23 — 11.21', element:'Ус', quality:'Тогтвор', traits:['Гүнзгий','Тэвчээртэй','Шинэлэг'], behavior:['Нууц сэдвийг илрүүлнэ','Итгэлдээ үнэнч хандана','Сайжралын боломжийг эрэлхийлнэ'], summary:'Хилэнц гүн сэтгэлгээ, өөрчлөлт, итгэлцлийг илэрхийлдэг. Гадна харгалзах аргаас илүү, дотоод үнэнийг ойлгох, эсрэг нөлөөг даван туулдаг.'},
-  {name:'Нум', symbol:'♐', dates:'11.22 — 12.21', element:'Гал', quality:'Хувилбар', traits:['Олон үзэлт','Аян замын','Эрх чөлөөт'], behavior:['Том зорилгыг эрхэмлэнэ','Шинэ танилцлага хайна','Бусдыг нээлттэй бодлоор урамшуулна'], summary:'Нум мэдлэг, аялал, үнэний эрх чөлөөний эрчийг илэрхийлдэг. Том орон, шинэ туршлага нь түүнд өөрийгөө илүү нээлттэй мэдэх боломж өгдөг.'},
-  {name:'Матар', symbol:'♑', dates:'12.22 — 01.19', element:'Дэлхий', quality:'Кардинал', traits:['Зорилготой','Хариуцлагатай','Тууштай'], behavior:['Урт хугацааны төлөвлөгөө гаргана','Ажлаа системтэй гүйцэтгэнэ','Тэвчээртэй амжилт хүргэнэ'], summary:'Матар байгуулалт, хариуцлага, тууштай байдлаар ирээдүйг бүтээнэ. Урт хугацааны зорилгонд төвлөрч, алхмаа аажмаар чанартай гүйцэтгэнэ.'},
-  {name:'Хумх', symbol:'♒', dates:'01.20 — 02.18', element:'Агаар', quality:'Тогтвор', traits:['Шинэлэг','Нээлттэй','Бүлэг хандлагатай'], behavior:['Ирээдүйн санааг бүтээнэ','Бүлэгт хариуцлага хуваарилна','Өөр өөр үзлийг хүлээн авна'], summary:'Хумх шинэ сүлжээ, нийгмийн бүтээл, ирээдүйн санааг илэрхийлдэг. Тусдаа өөрийн чанар, ойлголт нь хамтын өөрчлөлтөд хүргэдэг.'},
-  {name:'Загас', symbol:'♓', dates:'02.19 — 03.20', element:'Ус', quality:'Хувилбар', traits:['Төсөөлөлтэй','Зөн совингүй','Тэвчээртэй'], behavior:['Уран, бүтээлч санааг нээнэ','Бусдад эмпатитай хандана','Тухайн нөхцөлд уян дасан зохицно'], summary:'Загас уран сэтгэлгээ, зөн совин, бусдад туслах гүн сэтгэл хөдлөлийг илэрхийлдэг. Хязгаар, амралт чухал бөгөөд бүтээлч орчинд хөгжинө.'}
+  {name:'Хонь', symbol:'♈', image:'assets/zodiac/aries.png', dates:'03.21 — 04.19', element:'Гал', quality:'Кардинал', traits:['Идэвхтэй','Нээлттэй','Өөдрөг'], behavior:['Зорилгод шуурхай хөдлөнө','Шинэ санааг түргэн туршина','Шийдвэрээ өөрөө гаргахад дуртай'], summary:'Хонь шинэлэг санаа, шуурхай үйлдэл, удирдлагын эрчийг өгдөг. Түүний өөдрөг байдал бусдад хөдөлгөөний түлхэц өгч, нээлттэй сорилтыг хүлээн авдаг.'},
+  {name:'Үхэр', symbol:'♉', image:'assets/zodiac/taurus.png', dates:'04.20 — 05.20', element:'Дэлхий', quality:'Тогтвор', traits:['Тууштай','Практик','Итгэлтэй'], behavior:['Аажмаар боловч төгс мөрддөг','Аюулгүй орчныг эрхэмлэнэ','Тогтвортойгоор бүтээнэ'], summary:'Үхэр практик сэтгэлгээ, урт хугацааны бүтээл, аюулгүй байдлыг эрхэмлэдэг. Тууштай үйлдэл нь хүлээгдэж буй үр дүнг бодит байдалд хүргэнэ.'},
+  {name:'Ихрүүд', symbol:'♊', image:'assets/zodiac/gemini.png', dates:'05.21 — 06.20', element:'Агаар', quality:'Хувилбар', traits:['Сониуч','Уян','Харилцааны'], behavior:['Хэлээр холболт үүсгэнэ','Шинэ мэдээллийг хурдан нэгтгэнэ','Олон үйлдлийг зэрэг барьна'], summary:'Ихрүүд ойлголт, мэдээлэл, харилцааны эрчимтэй орчинг олдог. Олон өнцгийг харж, өөрийнхөө хэв маягаар хурдан тохируулна.'},
+  {name:'Мэлхий', symbol:'♋', image:'assets/zodiac/cancer.png', dates:'06.21 — 07.22', element:'Ус', quality:'Кардинал', traits:['Эмзэг сэтгэлгээ','Сэтгэлээт','Хамгаалдаг'], behavior:['Гэр бүлд дотно хандана','Сэтгэл хөдлөлийн зүг оролддог','Итгэсэн хүмүүстээ үнэнч байдаг'], summary:'Мэлхий гэр бүл, дотно орчин, харилцааны аюулгүй байдлыг эрхэмлэдэг. Дотны харилцаанд мэдрэмжээ илэн далангүй илэрхийлж, хайрлаж, хамгаалдаг.'},
+  {name:'Арслан', symbol:'♌', image:'assets/zodiac/leo.png', dates:'07.23 — 08.22', element:'Гал', quality:'Тогтвор', traits:['Өргөн сэтгэлтэй','Чиглүүлэгч','Бүтээлч'], behavior:['Удирдаж, урам өгдөг','Бат итгэлээр урагшилна','Бусдыг бүтээлдээ хамтааруулна'], summary:'Арслан бүтээлч чадвар, үзэмж, удирдах үйлдлийг илэрхийлдэг. Өөрийн үнэнийг мэдэж, бусдыг урамшуулж, хамтын дотно байдал үүсгэдэг.'},
+  {name:'Охин', symbol:'♍', image:'assets/zodiac/virgo.png', dates:'08.23 — 09.22', element:'Дэлхий', quality:'Хувилбар', traits:['Нарийвчлалтай','Системтэй','Шүүмжтэй'], behavior:['Дэлгэрэнгүйг анзаарна','Алдааг сайжруулах санаа өгдөг','Ажилдаа дэг журам баримтална'], summary:'Охин чанар, үр ашиг, нарийвчлалын ач холбогдлыг ойлгодог. Зорилгодоо системтэй ойртож, практик бөгөөд бодитой шийдвэр гаргадаг.'},
+  {name:'Жинлүүр', symbol:'♎', image:'assets/zodiac/libra.png', dates:'09.23 — 10.22', element:'Агаар', quality:'Кардинал', traits:['Тэнцвэртэй','Зохицдог','Харилцааны'], behavior:['Харилцагчийн үзлийг сонсдог','Тайван харилцан тохиролцоно','Урлаг, гоо зүйд дөхөмтэй'], summary:'Жинлүүр харилцаа, тэнцвэр, уялдаа холбоог эрхэмлэдэг. Тэрээр тодорхой дүгнэлтээс өмнө янз бүрийн талыг харж, зөв нөхөрлөл үүсгэдэг.'},
+  {name:'Хилэнц', symbol:'♏', image:'assets/zodiac/scorpio.png', dates:'10.23 — 11.21', element:'Ус', quality:'Тогтвор', traits:['Гүнзгий','Тэвчээртэй','Шинэлэг'], behavior:['Нууц сэдвийг илрүүлнэ','Итгэлдээ үнэнч хандана','Сайжралын боломжийг эрэлхийлнэ'], summary:'Хилэнц гүн сэтгэлгээ, өөрчлөлт, итгэлцлийг илэрхийлдэг. Гаднах үзэмжээс илүү дотоод үнэнийг ойлгож, эсрэг нөлөөг даван туулдаг.'},
+  {name:'Нум', symbol:'♐', image:'assets/zodiac/sagittarius.png', dates:'11.22 — 12.21', element:'Гал', quality:'Хувилбар', traits:['Олон үзэлт','Аян замын','Эрх чөлөөт'], behavior:['Том зорилгыг эрхэмлэнэ','Шинэ танилцлага хайна','Бусдыг нээлттэй бодлоор урамшуулна'], summary:'Нум мэдлэг, аялал, үнэний эрх чөлөөний эрчийг илэрхийлдэг. Том орон, шинэ туршлага нь түүнд өөрийгөө илүү нээлттэй мэдэх боломж өгдөг.'},
+  {name:'Матар', symbol:'♑', image:'assets/zodiac/capricorn.png', dates:'12.22 — 01.19', element:'Дэлхий', quality:'Кардинал', traits:['Зорилготой','Хариуцлагатай','Тууштай'], behavior:['Урт хугацааны төлөвлөгөө гаргана','Ажлаа системтэй гүйцэтгэнэ','Тэвчээртэй амжилт хүргэнэ'], summary:'Матар байгуулалт, хариуцлага, тууштай байдлаар ирээдүйг бүтээнэ. Урт хугацааны зорилгонд төвлөрч, алхмаа аажмаар чанартай гүйцэтгэнэ.'},
+  {name:'Хумх', symbol:'♒', image:'assets/zodiac/aquarius.png', dates:'01.20 — 02.18', element:'Агаар', quality:'Тогтвор', traits:['Шинэлэг','Нээлттэй','Бүлэг хандлагатай'], behavior:['Ирээдүйн санааг бүтээнэ','Бүлэгт хариуцлага хуваарилна','Өөр өөр үзлийг хүлээн авна'], summary:'Хумх шинэ сүлжээ, нийгмийн бүтээл, ирээдүйн санааг илэрхийлдэг. Тусдаа өөрийн чанар, ойлголт нь хамтын өөрчлөлтөд хүргэдэг.'},
+  {name:'Загас', symbol:'♓', image:'assets/zodiac/pisces.png', dates:'02.19 — 03.20', element:'Ус', quality:'Хувилбар', traits:['Төсөөлөлтэй','Зөн совингүй','Тэвчээртэй'], behavior:['Уран, бүтээлч санааг нээнэ','Бусдад эмпатитай хандана','Тухайн нөхцөлд уян дасан зохицно'], summary:'Загас уран сэтгэлгээ, зөн совин, бусдад туслах гүн сэтгэл хөдлөлийг илэрхийлдэг. Биеийн болон сэтгэцийн хязгаар, амралт чухал бөгөөд бүтээлч орчинд хөгжинө.'}
 ];
 
 const elementBase = {"Гал":74, "Дэлхий":70, "Агаар":76, "Ус":72};
@@ -19,13 +19,13 @@ let language = localStorage.getItem('odon-language') || 'mn';
 
 const translations = {
   mn: {
-    title: 'ODON — Ордуудын координат',
+    title: 'Astroluna — Ордуудын координат',
     description: 'Ордуудын зохицол, зан төлөвийн хэв маяг',
-    brandCaption: 'ОДНЫ ЗУРАЙ', logoLabel: 'ODON одны тэмдэг', chartStamp: 'ODON · ОДНЫ ЗУРАЙ',
+    brandCaption: 'ОДНЫ ЗУРАЙ', logoLabel: 'Astroluna одны тэмдэг', chartStamp: 'ASTROLUNA · ОДНЫ ЗУРАЙ',
     navLabel: 'Үндсэн цэс', navChart: 'Зурхай', navInsights: 'Тайлбар',
     navMatch: 'Зохицол', languageLabel: 'Хэл сонгох', themeLabel: 'Гэрэлгийн горим солих',
-    heroEyebrow: 'ТӨРСӨН ӨДРИЙН БҮЛЭГЛЭЛ', heroTitle: 'Таны ордон,',
-    heroEmphasis: 'таны дотоод орчлон.', heroIntro: 'Нарны ордыг тодорхойлж, шинж чанар, зан төлөв, оронд орон дахь зохицлыг илрүүлнэ.',
+    heroEyebrow: 'ТӨРСӨН ӨДРИЙН БҮЛЭГЛЭЛ', heroTitle: 'Таны орд,',
+    heroEmphasis: 'таны дотоод орчлон.', heroIntro: 'Нарны ордыг тодорхойлж, таны шинж чанар, зан төлөв, бусадтай зохицлыг илрүүлнэ.',
     yourName: 'Таны нэр', birthDate: 'Төрсөн огноо', generateChart: 'Зурхай гаргах',
     chartLabel: 'Ордын координатын дүрслэл', insightsEyebrow: 'ТАНЫ ОРДНЫ ТАЙЛБАР',
     insightsTitle: 'Таны дотоод хэв маяг', cardSign: 'Үндсэн орд', cardTraits: 'Шинж чанар',
@@ -44,9 +44,9 @@ const translations = {
     fallbackYou: 'Таны', fallbackPartner: 'Харилцагч', chartFallback: 'ОДОН'
   },
   en: {
-    title: 'ODON — Your Zodiac, Mapped',
+    title: 'Astroluna — Your Zodiac, Mapped',
     description: 'Explore zodiac signs, personality patterns, and compatibility.',
-    brandCaption: 'YOUR CELESTIAL MAP', logoLabel: 'ODON star emblem', chartStamp: 'ODON · SKY MAP',
+    brandCaption: 'YOUR CELESTIAL MAP', logoLabel: 'Astroluna star emblem', chartStamp: 'ASTROLUNA · SKY MAP',
     navLabel: 'Main navigation', navChart: 'Your chart', navInsights: 'Insights',
     navMatch: 'Compatibility', languageLabel: 'Choose language', themeLabel: 'Toggle color theme',
     heroEyebrow: 'A PORTRAIT WRITTEN IN THE STARS', heroTitle: 'Your sign,',
@@ -66,7 +66,7 @@ const translations = {
     sameElement: (element) => `You share the ${element} element, making it easier to understand each other's natural rhythm.`,
     differentElements: (first, second) => `${first} and ${second} bring different strengths, creating space for balance and fresh perspectives.`,
     matchDescription: (first, firstTrait, second, secondTrait) => `${first}'s ${firstTrait.toLowerCase()} nature can complement ${second}'s ${secondTrait.toLowerCase()} outlook. Talk openly about what matters and find a pace that feels right for both of you.`,
-    fallbackYou: 'You', fallbackPartner: 'Your person', chartFallback: 'ODON'
+    fallbackYou: 'You', fallbackPartner: 'Your person', chartFallback: 'ASTROLUNA'
   }
 };
 
@@ -85,8 +85,12 @@ const englishSigns = [
   {name:'Pisces', element:'Water', quality:'Mutable', traits:['Imaginative','Intuitive','Compassionate'], behavior:['Finds inspiration in creative ideas','Meets others with empathy','Adapts gently to changing circumstances'], summary:'Pisces brings imagination, intuition, and compassion. Rest and healthy boundaries matter, while creative spaces can help them flourish.'}
 ];
 
+const englishDates = ['Mar 21 — Apr 19','Apr 20 — May 20','May 21 — Jun 20','Jun 21 — Jul 22','Jul 23 — Aug 22','Aug 23 — Sep 22','Sep 23 — Oct 22','Oct 23 — Nov 21','Nov 22 — Dec 21','Dec 22 — Jan 19','Jan 20 — Feb 18','Feb 19 — Mar 20'];
+
 function getSign(index) {
-  return language === 'en' ? {...signs[index], ...englishSigns[index]} : signs[index];
+  return language === 'en'
+    ? {...signs[index], ...englishSigns[index], dates: englishDates[index]}
+    : signs[index];
 }
 
 function setLanguage(nextLanguage) {
@@ -131,22 +135,29 @@ function zodiac(dateString) {
 
 function score(a, b) {
   const diff = (b - a + 12) % 12;
-  if (a === b) return 92;
-  if (diff === 6) return 68;
-  if (diff === 4 || diff === 8) return 88;
-  if (diff === 3 || diff === 9) return 82;
-  if (diff === 5 || diff === 7) return 79;
-  if (diff === 2 || diff === 10) return 74;
-  if (diff === 1 || diff === 11) return 71;
-  return 76;
+  let value;
+  if (a === b) value = 92;
+  else if (diff === 6) value = 86;
+  else if (diff === 4 || diff === 8) value = 88;
+  else if (diff === 3 || diff === 9) value = 82;
+  else if (diff === 5 || diff === 7) value = 79;
+  else if (diff === 2 || diff === 10) value = 74;
+  else value = 71;
+
+  const sa = signs[a], sb = signs[b];
+  if (sa.element === sb.element) value += 3;
+  else if ((sa.element === 'Гал' && sb.element === 'Агаар') || (sa.element === 'Агаар' && sb.element === 'Гал')) value += 2;
+  else if ((sa.element === 'Дэлхий' && sb.element === 'Ус') || (sa.element === 'Ус' && sb.element === 'Дэлхий')) value += 2;
+  return Math.min(94, value);
 }
 
 function renderPerson() {
   const index = zodiac($('date1').value);
   const sign = getSign(index);
   $('chartName').textContent = ($('name1').value || translations[language].chartFallback).toUpperCase();
-  $('chartSign').textContent = `${sign.symbol} ${sign.name.toUpperCase()} · ${$('date1').value.slice(0,4)}`;
-  $('mainSymbol').textContent = sign.symbol;
+  $('chartSign').textContent = `${sign.name.toUpperCase()} · ${$('date1').value.slice(0,4)}`;
+  $('chartSignArt').src = sign.image;
+  $('mainSymbol').src = sign.image;
   $('mainName').textContent = sign.name;
   $('mainDates').textContent = sign.dates;
   $('mainSummary').textContent = sign.summary;
@@ -156,7 +167,7 @@ function renderPerson() {
   $('traitList').innerHTML = sign.traits.map(t => `<li>—${t}</li>`).join('');
   $('behaviorList').innerHTML = sign.behavior.map((t,i) => `<div><b>0${i+1}</b><p>${t}</p></div>`).join('');
   const labels = $('houseLabels');
-  labels.innerHTML = signs.map((s,i) => `<span style="--i:${i}"><b>${s.symbol}</b><small>${i+1}</small></span>`).join('');
+  labels.innerHTML = signs.map((s,i) => `<span style="--i:${i}"><img src="${s.image}" alt=""><small>${i+1}</small></span>`).join('');
   renderCompatibility();
 }
 
@@ -171,7 +182,26 @@ function renderCompatibility() {
   $('scoreLabel').textContent = value >= 85 ? copy.excellent : value >= 75 ? copy.strong : copy.balanced;
   const name1 = ($('name1').value || copy.fallbackYou).trim();
   const name2 = ($('name2').value || copy.fallbackPartner).trim();
-  $('matchPair').textContent = `${name1} · ${sa.symbol} ${sa.name}  ×  ${name2} · ${sb.symbol} ${sb.name}`;
+  const pair = $('matchPair');
+  pair.replaceChildren();
+  for (const [name, sign] of [[name1, sa], [name2, sb]]) {
+    if (pair.childNodes.length) {
+      const separator = document.createElement('span');
+      separator.className = 'match-separator';
+      separator.textContent = '×';
+      pair.append(separator);
+    }
+    const person = document.createElement('span');
+    person.className = 'match-person';
+    const image = document.createElement('img');
+    image.src = sign.image;
+    image.alt = '';
+    image.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = `${name} · ${sign.name}`;
+    person.append(image, label);
+    pair.append(person);
+  }
   $('matchTitle').textContent = copy.matchTitles[value >= 85 ? 0 : value >= 78 ? 1 : value >= 72 ? 2 : 3];
   const elementText = sa.element === sb.element
     ? copy.sameElement(sa.element)
@@ -182,7 +212,7 @@ function renderCompatibility() {
   $('houseGrid').innerHTML = signs.map((sign,i) => {
     const s = score(a,i);
     const localized = getSign(i);
-    return `<button class="house-card ${i === b ? 'active' : ''}" type="button" data-sign="${i}" aria-pressed="${i === b}"><span>${sign.symbol}</span><b>${localized.name}</b><strong>${s}%</strong><small>${localized.element} · ${localized.quality}</small></button>`;
+    return `<button class="house-card ${i === b ? 'active' : ''}" type="button" data-sign="${i}" aria-pressed="${i === b}"><img src="${sign.image}" alt="" aria-hidden="true"><b>${localized.name}</b><strong>${s}%</strong><small>${localized.element} · ${localized.quality}</small></button>`;
   }).join('');
   document.querySelectorAll('.house-card').forEach(card => card.addEventListener('click', () => {
     const i = Number(card.dataset.sign);
